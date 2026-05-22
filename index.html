@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Richard Macol | Web Developer</title>
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Swiper -->
+  <link rel="stylesheet"
+  href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <style>
+
+    :root{
+      --accent:#ff5c7a;
+      --accent2:#5da9ff;
+      --bg:#050816;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      color:white;
+      overflow-x:hidden;
+
+      background:
+      radial-gradient(circle at top left, rgba(93,169,255,0.15), transparent 30%),
+      radial-gradient(circle at top right, rgba(255,92,122,0.12), transparent 25%),
+      linear-gradient(to bottom, #050816, #03040a);
+    }
+
+    #bg-canvas{
+      position:fixed;
+      inset:0;
+      z-index:0;
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+    }
+
+    /* NAVBAR */
+
+    .glass{
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.08);
+
+      box-shadow:
+      0 8px 32px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .navbar{
+      transition:.3s ease;
+    }
+
+    .navbar.scrolled{
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(20px);
+    }
+
+    /* HERO */
+
+    .hero-title{
+      padding-top: 30px;
+      font-size:clamp(3rem,7vw,5rem);
+      line-height:1;
+      font-weight:800;
+
+      text-shadow:
+      0 0 20px rgba(255,255,255,0.08),
+      0 0 40px rgba(93,169,255,0.06);
+    }
+#testimonials .glass{
+  transition: all .4s ease;
+}
+
+#testimonials .glass:hover{
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 15px 50px rgba(255,92,122,0.15),
+    0 0 30px rgba(93,169,255,0.08);
+}
+    .accent{
+      color:var(--accent);
+    }
+
+    .typing{
+      color:var(--accent);
+      font-weight:700;
+      font-size:1.3rem;
+    }
+
+    /* BUTTON */
+
+    .btn-neon{
+      border:1px solid rgba(255,92,122,0.5);
+      color:white;
+      background:rgba(255,92,122,0.08);
+      padding:.9rem 1.5rem;
+      border-radius:14px;
+      transition:all .35s ease;
+
+      box-shadow:
+      0 0 18px rgba(255,92,122,0.12);
+    }
+
+    .btn-neon:hover{
+      transform:translateY(-4px);
+
+      background:rgba(255,92,122,0.18);
+
+      box-shadow:
+      0 10px 40px rgba(255,92,122,0.25),
+      0 0 30px rgba(93,169,255,0.12);
+    }
+
+    /* CARDS */
+
+    .neon-outline{
+      border:1px solid rgba(255,92,122,0.35);
+
+      box-shadow:
+      0 0 10px rgba(255,92,122,0.15),
+      0 0 30px rgba(93,169,255,0.08),
+      inset 0 0 20px rgba(255,255,255,0.03);
+    }
+
+    .tool-card{
+      transition:.4s ease;
+    }
+
+    .tool-card:hover{
+      transform:translateY(-8px) scale(1.03);
+    }
+
+    /* PROJECT */
+
+    .card-img{
+      overflow:hidden;
+      border-radius:22px;
+    }
+
+    .card-img img{
+      width:100%;
+      height:500px;
+      object-fit:cover;
+      transition:transform .6s ease;
+    }
+.swiper-button-prev i{
+  transform:translateX(2px);
+}
+    .card-img:hover img{
+      transform:scale(1.05);
+    }
+/* MOBILE FIX */
+@media(max-width:768px){
+
+  .swiper{
+    padding-bottom:120px;
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next{
+    z-index: 100 !important;
+    pointer-events: auto !important;
+  }
+
+  .swiper-slide{
+    position: relative;
+    z-index: 1;
+  }
+
+}
+@media(max-width:768px){
+
+  .modal-box{
+    border-radius:20px;
+  }
+
+}
+    /* SWIPER */
+
+    .swiper{
+      padding-bottom:70px;
+      overflow:visible !important;
+    }
+
+    .swiper-pagination-bullet{
+      background:white !important;
+      opacity:.4;
+    }
+
+    .swiper-pagination-bullet-active{
+      background:var(--accent) !important;
+      opacity:1;
+    }
+
+    .underline-accent{
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+    }
+
+    /* main line */
+    .underline-accent::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:3px;
+
+    background:#ff5c7a;
+    border-radius:999px;
+
+    box-shadow:
+    0 0 12px rgba(255,92,122,0.5),
+    0 0 30px rgba(255,92,122,0.2);
+
+    transform:scaleX(0.6);
+    transform-origin:left;
+
+    transition:transform .4s ease;
+    }
+
+    .swiper-slide{
+      opacity: .45;
+      transform: scale(.9);
+      transition: all .5s ease;
+    }
+
+    .swiper-slide-active{
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* hover animation */
+    .underline-accent:hover::after{
+    transform:scaleX(1);
+    }
+    /* CUSTOM ARROWS */
+
+   .custom-arrow{
+  width:65px !important;
+  height:65px !important;
+  padding: 30px;
+  border-radius: 30px;
+
+
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(18px);
+
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+
+  color:white !important;
+
+  transition:all .35s ease;
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.35),
+  0 0 25px rgba(255,92,122,0.08);
+
+  top:50% !important;
+}
+
+    .custom-arrow::after{
+      display:none;
+    }
+
+    .custom-arrow i{
+      font-size:22px;
+    }
+
+    .custom-arrow:hover{
+
+      transform:translateY(-10%);
+
+      background:rgba(255,92,122,0.12);
+
+      border-color:rgba(255,92,122,0.25);
+
+      box-shadow:
+      0 10px 30px rgba(255,92,122,0.12);
+    }
+
+@media(min-width:769px){
+
+  .swiper-button-prev{
+    left:-135px !important;
+  }
+
+  .swiper-button-next{
+    right:-135px !important;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .swiper-slide{
+    padding-top: 70px;
+  }
+
+}
+
+    /* SECTION TITLE */
+
+    .section-title{
+      font-size:3rem;
+      font-weight:800;
+      margin-bottom:1rem;
+    }
+
+    .section-subtitle{
+      color:#94a3b8;
+    }
+
+    /* PROJECT GLOW */
+
+    #projects{
+      position:relative;
+    }
+
+    #projects::before{
+
+      content:"";
+
+      position:absolute;
+
+      width:500px;
+      height:500px;
+
+      background:
+      radial-gradient(circle,
+      rgba(255,92,122,0.12),
+      transparent 70%);
+
+      top:0;
+      right:-150px;
+
+      filter:blur(100px);
+
+      z-index:-1;
+    }
+
+    #projects::after{
+
+      content:"";
+
+      position:absolute;
+
+      width:500px;
+      height:500px;
+
+      background:
+      radial-gradient(circle,
+      rgba(93,169,255,0.12),
+      transparent 70%);
+
+      bottom:0;
+      left:-150px;
+
+      filter:blur(100px);
+
+      z-index:-1;
+    }
+/* FIX MOBILE MODAL OVERFLOW */
+.modal-box{
+  overflow-x: hidden;
+}
+
+#projectModal{
+  overflow-x: hidden;
+}
+
+#modalImages img{
+  display:block;
+  width:100%;
+}
+
+/* Prevent accidental horizontal scroll */
+body,
+html{
+  overflow-x:hidden;
+}
+    /* MOBILE */
+
+   @media(max-width:768px){
+
+  .custom-arrow{
+    width:42px !important;
+    height:42px !important;
+  }
+
+  .custom-arrow i{
+    font-size:16px;
+  }
+
+  .swiper-slide{
+    padding-bottom:90px;
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next{
+    top:auto !important;
+    bottom:0 !important;
+
+    transform:none !important;
+  }
+
+
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- PARTICLE BACKGROUND -->
+
+  <div id="bg-canvas"></div>
+
+  <!-- NAVBAR -->
+
+<header id="navbar"
+class="navbar fixed top-0 left-0 w-full z-50 px-6 py-5 glass border-b border-white/5 relative">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <a href="#home">
+      <h1 class="text-2xl font-bold">
+        Richard Macol
+      </h1>
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <nav class="hidden md:flex gap-10 text-sm text-slate-300">
+      <a href="#home" class="hover:text-white">Home</a>
+      <a href="#about" class="hover:text-white">About</a>
+      <a href="#projects" class="hover:text-white">Projects</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+    </nav>
+
+    <!-- MOBILE HAMBURGER -->
+    <button id="menuBtn"
+    class="md:hidden text-white text-2xl">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+<div id="mobileMenu"
+class="hidden md:hidden absolute top-full left-0 w-full
+bg-[#0b1020]/95 backdrop-blur-xl
+border-t border-white/10
+px-6 py-6 flex flex-col gap-5 z-50 shadow-2xl">
+
+  <a href="#home" class="hover:text-pink-400 transition">Home</a>
+  <a href="#about" class="hover:text-pink-400 transition">About</a>
+  <a href="#projects" class="hover:text-pink-400 transition">Projects</a>
+  <a href="#contact" class="hover:text-pink-400 transition">Contact</a>
+
+</div>
+
+</header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section id="home"
+    class="min-h-screen flex items-center px-6 lg:px-20">
+
+      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+
+        <div>
+
+          <h1 class="hero-title">
+            Hello, I'm
+            <span class="accent">Richard Macol.</span>
+          </h1>
+
+          <h2 class="text-4xl md:text-6xl font-light mt-4 text-slate-200">
+            I build modern websites & digital experiences.
+          </h2>
+
+        <div class="typing mt-6 min-h-[32px]" id="typing"></div>
+          <div class="flex gap-4 mt-10">
+
+            <a href="#projects">
+              <button class="btn-neon">
+                View My Work
+              </button>
+            </a>
+
+            <a href="#contact">
+              <button class="btn-neon">
+                Contact Me
+              </button>
+            </a>
+
+          </div>
+
+        </div>
+
+<div class="flex justify-center">
+
+  <div class="glass neon-outline rounded-3xl p-4 w-full max-w-md">
+
+    <div class="h-[500px] w-full overflow-hidden rounded-3xl">
+
+      <img
+        src="profile.JPG"
+        alt="Profile Picture"
+        class="w-full h-full object-cover rounded-3xl
+        border border-pink-400/30
+        shadow-[0_0_40px_rgba(255,92,122,0.25)]
+        hover:scale-105 transition duration-700"
+      />
+
+    </div>
+
+  </div>
+
+</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about"
+    class="py-32 px-6 lg:px-20">
+
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+        <div>
+
+          <h2 class="section-title underline-accent">
+            About Me
+          </h2>
+
+          <p class="text-slate-300 leading-8 text-lg">
+
+            I build clean, modern, and user-friendly websites that help businesses establish a strong online presence.
+
+            I specialize in WordPress, Shopify, Webflow, Wix, and Squarespace development, creating responsive websites, e-commerce stores, and business platforms tailored to client needs.
+
+            My focus is on performance, usability, and functionality, delivering websites that not only look professional but also provide a smooth and effective user experience across all devices.
+          </p>
+
+        </div>
+
+<div class="relative w-full h-[650px] flex items-center justify-center">
+
+  <!-- CENTER CIRCLE -->
+<div class="absolute z-10
+w-24 h-24
+md:w-40 md:h-40
+rounded-full
+glass neon-outline
+flex items-center justify-center">
+
+    <div class="text-center">
+<h3 class="text-lg md:text-2xl font-bold">Tech</h3>
+<p class="text-slate-400 text-[11px] md:text-sm">Stack</p>
+    </div>
+
+  </div>
+
+  <!-- TOOLS -->
+  <div id="tools-circle" class="relative w-full h-full"></div>
+
+</div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects"
+    class="py-32 px-6 lg:px-20">
+
+      <div class="max-w-7xl mx-auto">
+
+        <h2 class="section-title underline-accent">
+
+          Projects
+        </h2>
+
+        <p class="section-subtitle mb-14">
+          Selected projects & creative experiences.
+        </p>
+
+        <!-- SWIPER -->
+
+        <div class="swiper project-swiper">
+
+          <div class="swiper-wrapper" id="projects-wrapper"></div>
+
+          <!-- ARROWS -->
+
+<div class="swiper-button-prev custom-arrow">
+  <i class="fa-solid fa-chevron-left"></i>
+</div>
+
+<div class="swiper-button-next custom-arrow">
+  <i class="fa-solid fa-chevron-right"></i>
+</div>
+
+          <!-- PAGINATION -->
+
+          <div class="swiper-pagination"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+<!-- TESTIMONIALS -->
+
+<section id="testimonials"
+class="py-32 px-6 lg:px-20">
+
+  <div class="max-w-7xl mx-auto">
+
+    <h2 class="section-title underline-accent">
+      Client Testimonials
+    </h2>
+
+    <p class="section-subtitle mb-14">
+      What clients say about working with me.
+    </p>
+
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+
+      <!-- CARD 1 -->
+      <div class="glass neon-outline rounded-3xl p-8">
+
+        <div class="flex items-center gap-4 mb-6">
+
+          <img
+            src="jerry.jpeg"
+            alt="Jerry Dean"
+            class="w-16 h-16 rounded-full object-cover border border-pink-400/30"
+          >
+
+          <div>
+            <h3 class="font-semibold text-lg">
+              Jerry Dean
+            </h3>
+
+            <p class="text-slate-400 text-sm">
+              E-Commerce Business Owner
+            </p>
+          </div>
+
+        </div>
+
+        <!-- STARS -->
+        <div class="flex gap-1 text-pink-400 mb-5">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+
+        <p class="text-slate-300 leading-8">
+          “Richard built a fantastic Shopify website for our business and improved our WIX site significantly. He was responsive, professional, and made the entire process stress-free.”
+        </p>
+
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="glass neon-outline rounded-3xl p-8">
+
+        <div class="flex items-center gap-4 mb-6">
+
+          <img
+            src="angelica.jpg"
+            alt="Sarah Collins"
+            class="w-16 h-16 rounded-full object-cover border border-pink-400/30"
+          >
+
+          <div>
+            <h3 class="font-semibold text-lg">
+             Angelica Sanshompoo
+            </h3>
+
+            <p class="text-slate-400 text-sm">
+              Wellness Brand Founder
+            </p>
+          </div>
+
+        </div>
+
+        <div class="flex gap-1 text-pink-400 mb-5">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+
+        <p class="text-slate-300 leading-8">
+          “The website redesign exceeded expectations. The layout feels modern, clean, and much easier for our visitors to navigate on both desktop and mobile.”
+        </p>
+
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="glass neon-outline rounded-3xl p-8">
+
+        <div class="flex items-center gap-4 mb-6">
+
+          <img
+            src="mark.png"
+            alt="Michael Reyes"
+            class="w-16 h-16 rounded-full object-cover border border-pink-400/30"
+          >
+
+          <div>
+            <h3 class="font-semibold text-lg">
+              Mark Poynter
+            </h3>
+
+            <p class="text-slate-400 text-sm">
+              Co-Founder & Director, RECOR
+            </p>
+          </div>
+
+        </div>
+
+        <div class="flex gap-1 text-pink-400 mb-5">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+
+        <p class="text-slate-300 leading-8">
+          “Richard was incredibly easy to work with and delivered everything on time. Communication was smooth throughout the project and the final website looks amazing.”
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- CONTACT -->
+
+    <section id="contact"
+    class="py-32 px-6 lg:px-20">
+
+      <div class="max-w-3xl mx-auto glass neon-outline rounded-3xl p-10">
+
+        <h2 class="section-title text-center">
+          Let’s Build Something Great
+        </h2>
+
+        <p class="text-center text-slate-300 mt-4">
+          Interested in working together? Let’s connect.
+        </p>
+
+        <form
+        class="mt-10 space-y-5"
+        action="https://formspree.io/f/xnjrpvrp"
+        method="POST"
+        >
+
+        <!-- NAME -->
+        <input
+            type="text"
+            name="name"
+            placeholder="Name"
+            required
+            class="w-full p-4 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-pink-400/40 transition"
+        >
+
+        <!-- EMAIL -->
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+            class="w-full p-4 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-pink-400/40 transition"
+        >
+
+        <!-- MESSAGE -->
+        <textarea
+            name="message"
+            rows="6"
+            placeholder="Message"
+            required
+            class="w-full p-4 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-pink-400/40 transition"
+        ></textarea>
+
+        <!-- BUTTON -->
+        <button type="submit" class="btn-neon w-full">
+            Send Message
+        </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="py-10 text-center text-slate-400">
+      © 2026 Richard. All rights reserved.
+    </footer>
+
+  </main>
+
+  <!-- SCRIPTS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<script>
+// ==========================
+// MOBILE MENU
+// ==========================
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+  mobileMenu.classList.toggle("hidden");
+
+  // CHANGE ICON
+  const icon = menuBtn.querySelector("i");
+
+  if (mobileMenu.classList.contains("hidden")) {
+    icon.classList.remove("fa-xmark");
+    icon.classList.add("fa-bars");
+  } else {
+    icon.classList.remove("fa-bars");
+    icon.classList.add("fa-xmark");
+  }
+});
+
+// CLOSE MENU WHEN CLICKING LINK
+document.querySelectorAll("#mobileMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.add("hidden");
+
+    const icon = menuBtn.querySelector("i");
+    icon.classList.remove("fa-xmark");
+    icon.classList.add("fa-bars");
+  });
+});
+// ==========================
+// TYPING EFFECT
+// ==========================
+const words = [
+  "WordPress Developer",
+  "Shopify Developer",
+  "SEO Specialist",
+  "E-Commerce Developer",
+  "Webflow Developer",
+  "Wix Developer",
+  "CMS Specialist"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+const typing = document.getElementById("typing");
+
+function typeEffect() {
+  const currentWord = words[wordIndex];
+
+  if (!isDeleting) {
+    typing.textContent = currentWord.substring(0, charIndex + 1);
+    charIndex++;
+
+    if (charIndex === currentWord.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 1200);
+      return;
+    }
+  } else {
+    typing.textContent = currentWord.substring(0, charIndex - 1);
+    charIndex--;
+
+    if (charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typeEffect, isDeleting ? 50 : 90);
+}
+
+typeEffect();
+
+
+// ==========================
+// PROJECT DATA
+// ==========================
+const projects = [
+  {
+  title: "Responsive Website Design & UX Enhancement for Holistic Wellness Center",
+  shortDesc: "A responsive wellness website optimization project focused on improving usability, content organization, and overall user experience across multiple devices. The design enhancements were developed to support a calming and intuitive browsing experience aligned with the brand’s wellness-centered identity.",
+  modalDesc: "I optimized the website layout to improve usability and maintain consistent presentation across mobile, tablet, and desktop devices. Content organization and visual hierarchy were refined to better showcase wellness services such as yoga, meditation, energy healing, workshops, and holistic programs while maintaining a calming and approachable design. I also improved navigation flow and service page structure to help visitors access information more efficiently and explore classes and healing services with greater ease. Design adjustments were implemented to balance clean aesthetics with practical usability while maintaining alignment with the wellness brand’s identity.",
+  tech: ["Wix", "CSS", "UX/UI Optimization"],
+  demo: "https://www.soulhealingcenterolympia.com/",
+  images: [
+    "soul.webp",
+    "soul1.webp",
+    "soul2.webp"
+  ]
+},
+{
+  title: "Heal My Health Now Shopify Website",
+  shortDesc: "A Shopify-based e-commerce website developed for a health and wellness brand, focused on creating a professional shopping experience supported by responsive storefront design, payment flexibility, and on-page SEO improvements. The project balanced usability, accessibility, and search visibility to support online growth..",
+  modalDesc: "I developed the storefront with responsive layouts to ensure smooth browsing and purchasing across desktop, tablet, and mobile devices. Flexible financing payment options were integrated into the checkout process to provide customers with additional purchasing convenience and support a more accessible buying experience. I also performed on-page SEO optimization by refining page titles, meta descriptions, image alt tags, and content structure to improve search visibility and website indexing. The overall storefront was developed to balance usability, performance, and professional presentation.",
+  tech: ["Shopify", "CSS", "SEO Optimization", "Payment Integration"],
+  demo: "https://www.healmyhealthnow.com/",
+  images: [
+    "heal.webp",
+    "heal1.webp",
+    "heal2.webp"
+  ]
+},
+{
+  title: "VATAAS Accounting Firm Website",
+  shortDesc: "A professional business website developed for an accounting and financial services firm, designed to communicate services clearly while maintaining a clean, trustworthy, and modern corporate presence. The website focused on accessibility, service visibility, and streamlined client communication.",
+  modalDesc: "I organized service sections covering tax preparation, bookkeeping, payroll services, and financial consulting to make information easier to understand and navigate. The layout and content structure were developed to support readability while presenting the firm's expertise in a clear and professional manner. I also integrated a responsive contact form, business contact information, and an embedded location map to support inquiries and client communication. Responsive layouts were implemented to maintain consistent usability and presentation across desktop and mobile devices.",
+  tech: ["WordPress", "Contact Form Integration", "Responsive Layout Design"],
+  demo: "https://vataas.com/",
+  images: [
+    "vataas.webp",
+    "vataas1.webp",
+    "vataas2.webp"
+  ]
+},
+
+{
+  title: "Website Redesign & UI Improvements for Recor",
+  shortDesc: "A website redesign project focused on improving visual presentation, interface consistency, and overall user experience through cleaner layouts and modern design enhancements. The redesign emphasized readability, usability, and stronger brand alignment across key pages.",
+  modalDesc: "I redesigned selected pages and interface sections to create a cleaner and more modern browsing experience while improving layout consistency and readability. Spacing, typography, and visual hierarchy were refined to support stronger content presentation and a more polished interface aligned with the brand’s identity. I also improved page structure and overall design balance to enhance usability and maintain responsive functionality across desktop and mobile devices. The redesign focused on delivering a more professional and cohesive user experience while strengthening the website’s visual appeal.",
+  tech: ["Webflow", "CSS", "UI/UX Design"],
+  demo: "https://www.recor.au/",
+  images: [
+    "recor.webp",
+    "recor1.webp",
+    "recor2.png"
+  ]
+},
+{
+  title: "Aerax Watches Online Shop",
+  shortDesc: "A modern Shopify-based e-commerce storefront developed for a wristwatch brand, designed to showcase premium watch collections through strong visual presentation, responsive layouts, and streamlined shopping functionality. The website emphasized luxury-inspired design while maintaining a smooth and accessible browsing experience across all devices.",
+  modalDesc: "I structured the storefront with organized navigation and detailed product pages to improve product discovery and customer engagement. Product image galleries were integrated to showcase watch collections, craftsmanship, and product details while maintaining a polished and luxury-inspired presentation throughout the website. I also configured cart and checkout functionality to support a smooth purchasing process and implemented responsive layouts to ensure consistent usability and visual presentation across desktop, tablet, and mobile devices.",
+  tech: ["Shopify", "Product Image Galleries", "Cart & Checkout Configuration", "Responsive Design"],
+  demo: "https://aeraxwatches.com/",
+  images: [
+    "aerax.webp",
+    "aerax1.webp",
+    "aerax2.webp"
+  ]
+},
+{
+  title: "Athletes For Life Website",
+  shortDesc: "A nonprofit outreach website developed to support youth empowerment through sports, mentorship, and education. The platform was designed to communicate community initiatives clearly while encouraging engagement, participation, and organizational support through responsive and mission-focused design.",
+  modalDesc: "I structured dedicated pages and content sections for camps, mentorship programs, events, and community initiatives to help visitors explore the organization’s activities in a clear and organized way. Custom layouts and content blocks were developed to improve content hierarchy and strengthen the visual presentation of the nonprofit’s mission and programs. I also implemented donation-focused calls-to-action and engagement sections to encourage participation and community support. Responsive design principles were applied throughout the website to ensure accessibility and consistent browsing experiences across desktop, tablet, and mobile devices.",
+  tech: ["Wix Studio", "Custom Layout Design", "Responsive Web Design"],
+  demo: "https://www.athletesforlife.org/",
+  images: [
+    "athlete.webp",
+    "athlete1.webp",
+    "athlete2.webp"
+  ]
+},
+{
+  title: "Linjé E-Commerce Store",
+  shortDesc: "A Shopify-based e-commerce website developed for a clothing and accessories brand, designed to deliver a seamless online shopping experience through organized product collections, promotional content, and responsive storefront design. The website focused on presenting fashion products clearly while supporting smooth browsing and purchasing across all devices.",
+  modalDesc: "I built and organized product catalogs with category navigation and configured product variants to support a smoother shopping process. Pricing displays, sale tags, and promotional messaging were implemented to highlight featured collections and ongoing offers while improving product visibility throughout the storefront. I also configured promotional slider banners and optimized the storefront layout to support stronger engagement and easier navigation. The checkout flow and payment setup were configured to ensure a seamless purchasing experience while maintaining responsive functionality across desktop, tablet, and mobile devices.",
+  tech: ["Shopify", "Liquid", "Product Management", "Checkout & Payment Configuration"],
+  demo: "https://linjebutikk.com/",
+  images: [
+    "linje.webp",
+    "linje1.webp",
+    "linje2.webp"
+  ]
+}
+];
+
+// ==========================
+// OPEN MODAL
+// ==========================
+function openModal(index) {
+
+  const p = projects[index];
+
+  const modal = document.getElementById("projectModal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalDesc").textContent = p.modalDesc;
+  document.getElementById("modalLink").href = p.demo;
+
+  // TECH
+  const techBox = document.getElementById("modalTech");
+  techBox.innerHTML = "";
+
+  p.tech.forEach(t => {
+    const span = document.createElement("span");
+    span.className = "px-3 py-1 bg-white/10 rounded-full text-sm";
+    span.textContent = t;
+    techBox.appendChild(span);
+  });
+
+  // IMAGES
+  const imgBox = document.getElementById("modalImages");
+  imgBox.innerHTML = "";
+
+p.images.forEach(img => {
+
+  const wrapper = document.createElement("div");
+
+  wrapper.className = `
+    rounded-xl overflow-hidden
+    border border-[#FF5C7B]/30
+    shadow-[0_0_30px_rgba(255,92,123,0.20)]
+    bg-white/5
+    cursor-pointer
+  `;
+
+  const image = document.createElement("img");
+
+  image.src = img;
+
+image.className = `
+  w-full
+  h-[180px] sm:h-[220px] md:h-56
+  object-cover
+  hover:scale-110
+  transition duration-700
+`;
+
+  // CLICK IMAGE
+  image.onclick = () => openImagePreview(img);
+
+  wrapper.appendChild(image);
+  imgBox.appendChild(wrapper);
+});
+}
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+
+    const imagePreview = document.getElementById("imagePreview");
+    const projectModal = document.getElementById("projectModal");
+
+    // CLOSE IMAGE PREVIEW FIRST
+    if (!imagePreview.classList.contains("hidden")) {
+      closeImagePreview();
+      return;
+    }
+
+    // CLOSE PROJECT MODAL
+    if (!projectModal.classList.contains("hidden")) {
+      closeModal();
+    }
+  }
+});
+// ==========================
+// CLOSE MODAL
+// ==========================
+function closeModal() {
+  const modal = document.getElementById("projectModal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+// ==========================
+// IMAGE PREVIEW
+// ==========================
+function openImagePreview(imgSrc) {
+
+  const preview = document.getElementById("imagePreview");
+  const previewImg = document.getElementById("previewImg");
+
+  previewImg.src = imgSrc;
+
+  preview.classList.remove("hidden");
+  preview.classList.add("flex");
+}
+
+function closeImagePreview() {
+
+  const preview = document.getElementById("imagePreview");
+
+  preview.classList.add("hidden");
+  preview.classList.remove("flex");
+}
+
+// ==========================
+// TOOLS
+// ==========================
+const tools = [
+ 
+  {name:'Google Analytics', icon:'fas fa-equals'},
+  {name:'Search Console', icon:'fa-google'},
+  {name:'Mailchimp', icon:'fa-mailchimp'},
+   {name:'WordPress', icon:'fa-wordpress'},
+  {name:'Webflow', icon:'fa-webflow'},
+  {name:'Squarespace', icon:'fa-squarespace'},
+  {name:'Shopify', icon:'fa-shopify'},
+  {name:'Wix', icon:'fa-wix'},
+  {name:'GetTimely', icon:'fab fa-cc-diners-club'},
+  {name:'HubSpot', icon:'fa-hubspot'}
+];
+
+const toolsCircle = document.getElementById("tools-circle");
+
+const isMobile = window.innerWidth < 768;
+
+// ==========================
+// MOBILE LAYOUT (GRID)
+// ==========================
+if (isMobile) {
+
+  toolsCircle.className =
+    "grid grid-cols-2 gap-6 w-full max-w-sm mx-auto place-items-center pt-28";
+
+  tools.forEach(tool => {
+
+    const card = document.createElement("div");
+
+    card.className = `
+      flex flex-col items-center justify-center
+      text-center
+      w-full
+    `;
+
+    card.innerHTML = `
+
+      <div class="
+        w-20 h-20 rounded-3xl
+        bg-white/[0.03]
+        border border-white/10
+        backdrop-blur-xl
+        flex items-center justify-center
+        shadow-[0_0_30px_rgba(255,92,122,0.15)]
+      ">
+
+        <i class="fa-brands ${tool.icon}
+        text-4xl text-pink-400"></i>
+
+      </div>
+
+      <h3 class="
+        mt-3
+        text-sm
+        font-medium
+        text-white/90
+        text-center
+      ">
+        ${tool.name}
+      </h3>
+
+    `;
+
+    toolsCircle.appendChild(card);
+  });
+
+}
+
+// ==========================
+// DESKTOP LAYOUT (ORBIT)
+// ==========================
+else {
+
+  const radius = 240;
+  const total = tools.length;
+
+  tools.forEach((tool, index) => {
+
+    const angle = (index / total) * (Math.PI * 2);
+
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    const card = document.createElement("div");
+
+    card.className = `
+      absolute
+      flex flex-col
+      items-center
+      justify-center
+      text-center
+      tool-card
+    `;
+
+    card.style.left = `calc(50% + ${x}px - 64px)`;
+    card.style.top = `calc(50% + ${y}px - 50px)`;
+
+    card.innerHTML = `
+
+      <div class="
+        flex flex-col items-center justify-start
+        w-[120px] h-[120px]
+      ">  
+
+        <div class="
+          w-20 h-20 rounded-3xl
+          bg-white/[0.03]
+          border border-white/10
+          backdrop-blur-xl
+          flex items-center justify-center
+          shadow-[0_0_30px_rgba(255,92,122,0.15)]
+          hover:scale-110
+          transition duration-500
+          shrink-0
+        ">
+
+          <i class="fa-brands ${tool.icon}
+          text-5xl text-pink-400"></i>
+
+        </div>
+
+        <h3 class="
+          mt-3
+          text-sm
+          font-medium
+          text-white/90
+          text-center
+          leading-tight
+          min-h-[40px]
+          flex items-start justify-center
+        ">
+          ${tool.name}
+        </h3>
+
+      </div>
+
+    `;
+
+    toolsCircle.appendChild(card);
+  });
+}
+
+
+// ==========================
+// PROJECT RENDER
+// ==========================
+const projectsWrapper = document.getElementById("projects-wrapper");
+
+projects.forEach((project, index) => {
+
+  const slide = document.createElement("div");
+  slide.className = "swiper-slide";
+
+  slide.innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <div class="card-img glass neon-outline">
+        <img src="${project.images[0]}" alt="${project.title}">
+      </div>
+
+      <div>
+
+        <div class="text-pink-400 mb-3">Featured Project</div>
+
+        <h3 class="text-4xl font-bold mb-5">
+          ${project.title}
+        </h3>
+
+        <p class="text-slate-300 leading-8">
+          ${project.shortDesc}
+        </p>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          ${project.tech.map(t => `
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/10 text-sm">
+              ${t}
+            </span>
+          `).join("")}
+        </div>
+
+        <div class="flex gap-4 mt-8">
+
+          <a href="${project.demo}" target="_blank">
+            <button class="btn-neon">
+              Live Website
+            </button>
+          </a>
+
+          <button class="btn-neon" onclick="openModal(${index})">
+            Project Details
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  projectsWrapper.appendChild(slide);
+});
+
+
+// ==========================
+// SWIPER
+// ==========================
+new Swiper(".swiper", {
+  slidesPerView: 1,
+  spaceBetween: 120,
+  loop: true,
+  speed: 1000,
+
+  slideToClickedSlide: false,
+  preventClicks: false,
+  preventClicksPropagation: false,
+
+  autoplay: {
+    delay: 200000,
+    disableOnInteraction: false
+  },
+
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true
+  },
+
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev"
+  }
+});
+
+// ==========================
+// NAVBAR SCROLL
+// ==========================
+const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+
+// ==========================
+// PARTICLES
+// ==========================
+tsParticles.load("bg-canvas", {
+
+  fullScreen: false,
+
+  background: {
+    color: "transparent"
+  },
+
+  particles: {
+
+    number: {
+      value: 80
+    },
+
+    color: {
+      value: ["#5da9ff", "#ff5c7a"]
+    },
+
+    links: {
+      enable: true,
+      color: "#5da9ff",
+      distance: 120,
+      opacity: 0.15,
+      width: 1
+    },
+
+    move: {
+      enable: true,
+      speed: 1,
+      outModes: {
+        default: "bounce"
+      }
+    },
+
+    size: {
+      value: 2
+    },
+
+    opacity: {
+      value: 0.8
+    }
+
+  },
+
+  interactivity: {
+
+    events: {
+
+      onHover: {
+        enable: true,
+        mode: "grab"
+      },
+
+      onClick: {
+        enable: false
+      },
+
+      resize: true
+    },
+
+    modes: {
+
+      grab: {
+        distance: 180,
+
+        links: {
+          opacity: 0.7
+        }
+      }
+
+    }
+
+  },
+
+  detectRetina: true
+});
+
+</script>
+<!-- PROJECT MODAL -->
+<!-- PROJECT MODAL -->
+<div id="projectModal"
+class="fixed inset-0 hidden items-center justify-center z-[999]
+bg-black/70 backdrop-blur-lg
+p-3 sm:p-4 overflow-y-auto overflow-x-hidden">
+
+  <div class="
+    modal-box
+    relative
+    w-full
+    max-w-4xl
+
+    bg-[#0b0f1a]
+    border border-white/10
+
+    rounded-2xl md:rounded-3xl
+
+    p-4 sm:p-6 md:p-8
+
+    shadow-2xl
+
+    max-h-[95vh]
+    overflow-y-auto
+    overflow-x-hidden
+  ">
+
+    <!-- CLOSE BUTTON -->
+    <button onclick="closeModal()"
+    class="absolute top-4 right-4 text-white/60 hover:text-white text-2xl z-50">
+      ✕
+    </button>
+
+    <!-- TITLE -->
+    <h2 id="modalTitle"
+    class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 pr-10 break-words">
+    </h2>
+
+    <!-- DESCRIPTION -->
+    <p id="modalDesc"
+    class="text-slate-300 leading-7 text-sm sm:text-base md:text-lg mb-6 break-words">
+    </p>
+
+    <!-- IMAGE GALLERY -->
+    <div id="modalImages"
+    class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 w-full">
+    </div>
+
+    <!-- TECH -->
+    <div id="modalTech"
+    class="flex flex-wrap gap-2 mb-8">
+    </div>
+
+    <!-- LINK -->
+    <a id="modalLink"
+    href="#"
+    target="_blank"
+    class="btn-neon inline-flex w-full sm:w-auto justify-center text-center">
+      Visit Live Site
+    </a>
+
+  </div>
+
+</div>
+<!-- IMAGE PREVIEW MODAL -->
+<div id="imagePreview"
+class="fixed inset-0 hidden items-center justify-center z-[1000] bg-black/90 backdrop-blur-xl">
+
+  <!-- CLOSE -->
+  <button onclick="closeImagePreview()"
+  class="absolute top-6 right-6 text-white text-4xl z-50">
+    ✕
+  </button>
+
+  <!-- IMAGE -->
+  <img id="previewImg"
+  src=""
+  class="max-w-[90%] max-h-[90vh] rounded-2xl shadow-2xl border border-white/10">
+</div>
+</body>
+</html>
